@@ -8,37 +8,82 @@
     body {
       font-family: Arial, sans-serif;
       text-align: center;
-      padding: 40px;
-      background: #f4f4f4;
+      margin: 0;
+      background: linear-gradient(135deg, #6dd5ed, #2193b0);
+      color: #333;
+    }
+    header {
+      background: #ff9800;
+      color: white;
+      padding: 20px;
+      font-size: 28px;
+      font-weight: bold;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    h2 {
+      color: #fff;
+      margin-top: 30px;
+      font-size: 32px;
     }
     input, button {
-      padding: 10px;
+      padding: 15px;
       margin: 10px;
-      border-radius: 5px;
-      border: 1px solid #ccc;
+      border-radius: 8px;
+      border: none;
+      font-size: 18px;
+    }
+    input {
+      background: #fff;
+      width: 250px;
+    }
+    button {
+      background: #e91e63;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+      font-size: 20px;
+    }
+    button:hover {
+      background: #c2185b;
     }
     #result {
       margin-top: 20px;
       background: white;
-      padding: 20px;
-      border-radius: 10px;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
       display: inline-block;
+      text-align: left;
+      font-size: 20px;
+    }
+    #result b {
+      color: #2193b0;
     }
   </style>
 </head>
 <body>
-  <h2>Age Calculator</h2>
-  <p>Enter your date of birth:</p>
+  <header>✨ Age Calculator Website ✨</header>
+
+  <h2>Enter Your Date of Birth</h2>
+  <p style="color:#fff;">You can use either the date picker or type manually (YYYY-MM-DD).</p>
+
   <input type="date" id="dob">
+  <br>
+  <input type="text" id="dobText" placeholder="YYYY-MM-DD">
+  <br>
   <button onclick="calculateAge()">Calculate</button>
 
   <div id="result"></div>
 
   <script>
     function calculateAge() {
-      const dob = new Date(document.getElementById("dob").value);
+      let dobInput = document.getElementById("dob").value;
+      let dobText = document.getElementById("dobText").value;
+
+      let dob = dobInput ? new Date(dobInput) : new Date(dobText);
+
       if (!dob.getTime()) {
-        document.getElementById("result").innerHTML = "Please select a valid date.";
+        document.getElementById("result").innerHTML = "⚠️ Please select or type a valid date.";
         return;
       }
 
