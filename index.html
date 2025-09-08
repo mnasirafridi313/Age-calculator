@@ -4,26 +4,28 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Age Calculator</title>
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500&display=swap" rel="stylesheet">
   <style>
     body {
-      font-family: Arial, sans-serif;
+      font-family: 'Poppins', sans-serif;
       text-align: center;
       margin: 0;
       background: linear-gradient(135deg, #6dd5ed, #2193b0);
       color: #333;
+      animation: fadeIn 2s ease-in;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
     }
     header {
       background: #ff9800;
       color: white;
       padding: 20px;
-      font-size: 28px;
+      font-size: 30px;
       font-weight: bold;
       box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-    }
-    h2 {
-      color: #fff;
-      margin-top: 30px;
-      font-size: 32px;
     }
     input, button {
       padding: 15px;
@@ -32,18 +34,14 @@
       border: none;
       font-size: 18px;
     }
-    input {
-      background: #fff;
-      width: 250px;
-    }
     button {
       background: #e91e63;
       color: white;
       cursor: pointer;
       transition: 0.3s;
-      font-size: 20px;
     }
     button:hover {
+      transform: scale(1.05);
       background: #c2185b;
     }
     #result {
@@ -55,18 +53,31 @@
       display: inline-block;
       text-align: left;
       font-size: 20px;
+      animation: slideUp 1s ease-out;
     }
-    #result b {
-      color: #2193b0;
+    @keyframes slideUp {
+      from {transform: translateY(40px); opacity: 0;}
+      to {transform: translateY(0); opacity: 1;}
+    }
+    footer {
+      margin-top: 40px;
+      color: #fff;
+    }
+    footer a {
+      color: #ffeb3b;
+      text-decoration: none;
+      margin: 0 10px;
+      font-weight: bold;
+    }
+    footer a:hover {
+      text-decoration: underline;
     }
   </style>
 </head>
 <body>
   <header>✨ Age Calculator Website ✨</header>
 
-  <h2>Enter Your Date of Birth</h2>
-  <p style="color:#fff;">You can use either the date picker or type manually (YYYY-MM-DD).</p>
-
+  <h2 style="color:#fff;">Enter Your Date of Birth</h2>
   <input type="date" id="dob">
   <br>
   <input type="text" id="dobText" placeholder="YYYY-MM-DD">
@@ -75,11 +86,17 @@
 
   <div id="result"></div>
 
+  <footer>
+    <p>Connect with me: 
+      <a href="https://facebook.com/YOURPROFILE" target="_blank">Facebook</a> | 
+      <a href="https://tiktok.com/@YOURPROFILE" target="_blank">TikTok</a>
+    </p>
+  </footer>
+
   <script>
     function calculateAge() {
       let dobInput = document.getElementById("dob").value;
       let dobText = document.getElementById("dobText").value;
-
       let dob = dobInput ? new Date(dobInput) : new Date(dobText);
 
       if (!dob.getTime()) {
