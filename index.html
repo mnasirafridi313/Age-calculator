@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Age Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 40px;
+      background: #f4f4f4;
+    }
+    input, button {
+      padding: 10px;
+      margin: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    #result {
+      margin-top: 20px;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <h2>Age Calculator</h2>
+  <p>Enter your date of birth:</p>
+  <input type="date" id="dob">
+  <button onclick="calculateAge()">Calculate</button>
+
+  <div id="result"></div>
+
+  <script>
+    function calculateAge() {
+      const dob = new Date(document.getElementById("dob").value);
+      if (!dob.getTime()) {
+        document.getElementById("result").innerHTML = "Please select a valid date.";
+        return;
+      }
+
+      const now = new Date();
+      const diff = now - dob;
+
+      const seconds = Math.floor(diff / 1000);
+      const minutes = Math.floor(seconds / 60);
+      const hours = Math.floor(minutes / 60);
+      const days = Math.floor(hours / 24);
+      const weeks = Math.floor(days / 7);
+      const months = Math.floor(days / 30.44); 
+      const years = Math.floor(days / 365.25);
+
+      document.getElementById("result").innerHTML = `
+        <b>Years:</b> ${years}<br>
+        <b>Months:</b> ${months}<br>
+        <b>Weeks:</b> ${weeks}<br>
+        <b>Days:</b> ${days}<br>
+        <b>Hours:</b> ${hours}<br>
+        <b>Minutes:</b> ${minutes}<br>
+        <b>Seconds:</b> ${seconds}
+      `;
+    }
+  </script>
+</body>
+</html>
